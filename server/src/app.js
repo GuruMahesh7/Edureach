@@ -6,13 +6,25 @@ import errorHandler from "./middleware/error-handler.middleware.js";
 const app = express();
 
 // Middleware
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  "http://localhost:5173",
+  "https://edureach-three.vercel.app",
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("CORS policy: origin not allowed"));
+      }
+    },
     credentials: true,
     methods: ["POST"],
     allowedHeaders: ["Content-Type"],
-  })
+  }),
 );
 app.use(express.json({ limit: "10mb" }));
 
@@ -28,4 +40,3 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 export default app;
-
