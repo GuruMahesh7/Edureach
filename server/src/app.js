@@ -10,6 +10,7 @@ const allowedOrigins = [
   process.env.CLIENT_URL,
   "http://localhost:5173",
   "https://edureach-three.vercel.app",
+  "http://guruedureach.s3-website-us-east-1.amazonaws.com",
 ].filter(Boolean);
 
 app.use(

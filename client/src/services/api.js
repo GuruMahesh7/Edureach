@@ -1,4 +1,4 @@
-const BASE_URL = "https://edureach-luyz.onrender.com/api";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://edureach-luyz.onrender.com/api";
 
 async function request(endpoint, options = {}) {
   const url = `${BASE_URL}${endpoint}`;
