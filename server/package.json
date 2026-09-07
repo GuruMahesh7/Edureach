@@ -21,6 +21,7 @@
     "cors": "2.8.6",
     "express": "5.2.1",
     "langchain": "1.2.26",
-    "nanoid": "3.0.0"
+    "nanoid": "3.0.0",
+    "serverless-http": "^4.0.0"
   }
 }
