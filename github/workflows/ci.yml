@@ -31,8 +31,9 @@ jobs:
         working-directory: server
         run: npm install
         
-      - name: 'notify vercel'
-        uses: 'vercel/repository-dispatch/actions/status@v1'
+      - name: Notify Vercel
+        if: always()
+        uses: vercel/repository-dispatch/actions/status@v1
         with:
           name: 'Vercel - edureach: lint'
-        github-token: ${{ secrets.VERCEL_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
